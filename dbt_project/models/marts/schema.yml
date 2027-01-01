@@ -1,0 +1,43 @@
+﻿version: 2
+
+models:
+  - name: dim_users
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+      - name: region
+        tests:
+          - accepted_values:
+              values: ['North', 'South', 'West', 'East']
+
+  - name: dim_plans
+    columns:
+      - name: plan_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_mrr_monthly
+    columns:
+      - name: mrr_record_id
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_users')
+              field: user_id
+      - name: plan_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_plans')
+              field: plan_id
+      - name: subscription_status
+        tests:
+          - accepted_values:
+              values: ['active', 'upgraded', 'downgraded', 'churned']
